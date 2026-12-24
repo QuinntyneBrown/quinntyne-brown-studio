@@ -201,6 +201,15 @@ no structure, layout, or naming tests; no banned-API scans; no traceability test
 that parse the specifications. Those constraints belong to the compiler, the
 formatter, and review. A test suite exists to prove behavior.
 
+## Issue tracking
+
+- Issues live in `docs/issues/` as numbered Markdown files (`NNN-short-slug.md`),
+  created from `docs/issues/TEMPLATE.md`.
+- Browse issues locally with `npm run issues` (`http://127.0.0.1:4321`) or by
+  opening `tools/issues-viewer/index.html` from disk.
+- GitHub Issues are not used in this repository.
+- See `docs/issues/README.md` for file naming and metadata conventions.
+
 ## Folder Structure
 
 The tree shows the maintained repository layout. Generated output, dependencies,
@@ -282,9 +291,12 @@ quinntyne-brown-studio/
 |   `-- demo/                         # Narrated demonstration recordings; a document, not a suite
 |-- deploy/                           # Windows/LocalDB runbook, emulators, and legacy deployment archive
 |-- scripts/                          # Development startup, smoke checks, demo recording, and documentation tooling
+|-- tools/
+|   `-- issues-viewer/                # Zero-dependency local web viewer for docs/issues/ (`npm run issues`)
 `-- docs/
     |-- components.md                 # Angular presentation-component documentation
     |-- demo/                         # Demonstration recordings, posters, and chapter guide
+    |-- issues/                       # Numbered Markdown issues, TEMPLATE.md, and conventions README
     |-- specs/                        # L1/L2 requirements and decision baseline
     |-- detailed-designs/             # Feature designs, diagrams, contracts, and acceptance register
     |-- implementation/               # Implementation status, gaps, and verification evidence
