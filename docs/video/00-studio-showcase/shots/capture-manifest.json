@@ -1,0 +1,37 @@
+{
+  "shots": [
+    "marketing-home.png",
+    "marketing-gallery.png",
+    "marketing-quote.png",
+    "admin-sessions.png",
+    "client-gallery.png"
+  ],
+  "coords": {
+    "homeGalleryLink": {
+      "xPct": 52.08,
+      "yPct": 6.1,
+      "box": {
+        "x": 727.875,
+        "y": 42.90625,
+        "width": 44.03125,
+        "height": 19.1875
+      }
+    },
+    "quoteTotal": {
+      "xPct": 85.96,
+      "yPct": 44.94,
+      "box": {
+        "x": 1150.1875,
+        "y": 368.984375,
+        "width": 175.40625,
+        "height": 35
+      }
+    }
+  },
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Domain/Policies/DiscountPolicy.cs",
+    "startLine": 18,
+    "endLine": 47,
+    "lang": "cs"
+  }
+}

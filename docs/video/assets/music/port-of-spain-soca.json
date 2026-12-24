@@ -1,0 +1,28 @@
+{
+  "id": "port-of-spain-soca",
+  "file": "port-of-spain-soca.mp3",
+  "title": "Beachfront Celebration",
+  "artist": "Kevin MacLeod",
+  "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200022",
+  "isrc": "USUAN1200022",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "style": "Caribbean / Trinidad & Tobago Steelpan & Brass Soca Carnival Groove",
+  "instruments": [
+    "Steel Drums",
+    "Brass",
+    "Bass",
+    "Percussion",
+    "Piano"
+  ],
+  "bpm": 120,
+  "timeSignature": "4/4",
+  "beatsPerBar": 4,
+  "beatSec": 0.5,
+  "barSec": 2,
+  "beatOffsetSec": 0,
+  "durationSec": 187.274,
+  "totalBars": 93,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sizeBytes": 3747506
+}
