@@ -1,72 +1,74 @@
 ---
 name: writing-feature-prompts
-description: Write a ready-to-run implementation prompt for a feature request or a bug fix in the current repository, save it outside the repository and open it in a text editor (Notepad on Windows). A feature prompt drives mocks, design system, requirements, detailed design, estimate update and incremental acceptance-test-driven implementation end to end without stopping; a bug-fix prompt drives reproduce, root cause, fix and documentation alignment. Use whenever the user asks to "create a prompt", "write a prompt for this feature" or "for this bug", wants a "prompt to build X" or "prompt to fix Y", or asks to open a prompt in Notepad.
+description: Write a ready-to-run implementation prompt for a feature request or a bug fix in the current repository and save it outside the repo. A feature prompt runs whatever design, requirements, documentation and incremental test-first implementation phases the repo's own rules call for, end to end, without stopping. A bug-fix prompt runs reproduce, root cause, fix and doc alignment. Use whenever the user asks to "create a prompt", "write a prompt for this feature" or "for this bug", or wants a "prompt to build X" or "prompt to fix Y".
 ---
 
 # Writing feature prompts
 
 Turn a feature request or a bug report into one prompt that another agent can run from start to finish. The
-prompt directs the work. Do not design or implement the solution here.
+prompt directs the work. Do not design the solution here.
+
+The skill is project- and platform-agnostic. Never assume a stack, folder layout, tool or skill name. Learn them
+from the repository, and use only what exists.
 
 ## Steps
 
-1. **Gather context (read-only, quick).** Read the project's `AGENTS.md` (or `CLAUDE.md`). Then search for
-   what the request touches: screens and components, backend files, existing requirements (for example
-   `docs/specs/L2.md` and its next free number), mocks in `docs/mocks/`, the design system, and the matching
-   `docs/detailed-designs/{subsystem}/` folder. Note which of the phase artefacts the project actually has,
-   and which skills are installed.
-2. **Choose the template:** Feature or Bug fix (below). If the request is ambiguous, pick the closest and say
-   so in the reply. Do not stop to ask.
-3. **Fit the template to the project.** Keep a phase only if the project uses that artefact. Name the skill
-   that serves each phase, if one is installed. Bring in the project's own binding rules from `AGENTS.md`,
-   such as component-library rules, test frameworks, browsers, runtime versions and branch policy, without
-   inventing new ones.
-4. **Write the prompt** to `<scratch>/<kebab-slug>-prompt.md`. Use the session's scratchpad directory if there
-   is one, otherwise the OS temp directory. Never write it into the repository.
-5. **Open it:**
-   - Windows: `Start-Process notepad "<path>"` (PowerShell) or `notepad.exe "<path>" &` (Bash).
-   - macOS: `open -t "<path>"`.
-   - Linux: `xdg-open "<path>"`.
-
-   If no editor can be opened, say so and give the path.
-6. **Reply** with the prompt's full absolute path and a brief summary of what it covers.
+1. **Gather context (read-only, quick).**
+   - Read the repo's agent instructions (`AGENTS.md`, `CLAUDE.md`, `README`, contributing docs) to learn its
+     rules, mandatory workflow, test approach, doc locations, branch/PR conventions and the commands for
+     build, test and lint.
+   - List the skills available to the agent (for example `.claude/skills/`, `.agents/skills/`) and note which
+     ones match a phase of the work.
+   - Grep for what the request touches: the relevant code, tests, docs, specs, designs, ADRs and the next free
+     requirement number if the repo numbers them. Name real paths in the prompt.
+2. **Choose the template:** Feature or Bug fix (below).
+3. **Decide the phases from the repo, not from this file.** Include a phase only if the repo has that artifact
+   or rule (for example mocks, a design system, requirements, detailed designs, ADRs, estimates, changelog).
+   Order them as the repo's rules require. Name the repo skill for a phase when one exists.
+4. **Write the prompt** to `<scratchpad>/<kebab-slug>-prompt.md`. Use the session's scratchpad directory if one
+   is given, otherwise the OS temp directory (`$TMPDIR`, `%TEMP%`, or `/tmp`). Never write it into the
+   repository.
+5. **Open it for the user only if that is possible and wanted.** Pick the opener for the platform: `open` on
+   macOS, `xdg-open` on Linux, `Start-Process` on Windows. In a headless or cloud session, skip this step.
+6. **Reply** with the prompt's full absolute path and a brief summary of what it covers. In a session where the
+   user can't open local files, also include the prompt text.
 
 ## Writing rules
 
-- Fill in real paths, component names and requirement numbers from step 1. Leave no `<placeholders>` in the
-  finished prompt.
+- Fill in real paths, names and requirement numbers. Leave no `<placeholders>` in the finished prompt.
 - Keep to what the user asked for. Put anything nearby under "deferred", not into the scope.
 - List states and slices as suggestions the implementer can adjust.
 - Write in plain, short sentences.
+- Write commands and paths so they work on any OS: forward slashes, no shell-specific syntax unless the repo
+  is tied to one shell. State the required runtime versions only if the repo states them.
 
-## Shared sections (use in both templates)
+## Shared sections (use in both templates, verbatim apart from the noun)
 
 ```markdown
 ## Finish the whole <feature|fix> in one run. Do not stop. (CRITICAL)
 
-- You are authorised to take this <feature|fix> all the way: <the phases>, green tests and a pull request.
-  Go through every phase and every slice in one continuous run. Do not pause between phases to report, ask
-  for approval, or wait for "continue".
+- You are authorised to take this <feature|fix> all the way: <the phases>, green tests and a PR. Go through
+  every phase and every slice in one continuous run. Do not pause between phases to report, ask for approval,
+  or wait for "continue".
 - Do not end your turn until the "Done means" list at the bottom is fully true. A partial result, a plan, or
   "the next steps would be..." is not done.
-- Where `AGENTS.md` says "stop and ask", treat this prompt as the confirmation in advance for everything in
-  scope here. Choose the simplest option that fits the existing architecture, record it (an architecture
-  decision record or the detailed design's open-questions section), and keep going.
-- If a shared component library lacks something, that is not a reason to stop. Update the design and the
-  library first, as the project rules require, then go on.
+- Where the repo's instructions say "stop and ask", treat this prompt as the confirmation in advance for
+  everything in scope here. Choose the simplest option that fits the existing architecture, record it (an ADR
+  or the design's open-questions section, if the repo has them), and keep going.
+- If a shared library, component or design asset lacks something, that is not a reason to stop. Update it
+  first, as the repo's rules require, then go on.
 - When a test, build or command fails, find the root cause and fix it, then go on. Never weaken a test to make
   it pass, and never skip a step quietly.
 - Only stop for a real blocker you cannot resolve yourself, such as missing credentials, or an action outside
-  this repository that can't be undone, such as production deploys or data changes. If that happens, finish
+  this repo that can't be undone, such as production deploys or data changes. If that happens, finish
   everything else first, then report the blocker clearly.
 - Keep track of progress (a todo list), so that nothing gets left out after context is summarised.
 
 ## Rules (read first, binding)
 
-- Follow `AGENTS.md` exactly, especially: <the project's binding rules from step 3, e.g. scope lock,
-  mandatory component library, test framework and page objects, browsers, file layout>.
-- If something seems to need more scope, leave it out, note it as deferred, and continue.
-- Work through the phases below **in order**, using the skill each phase names.
+- Follow the repo's agent instructions exactly, especially: <the specific rules found in step 1, such as scope
+  limits, mandatory libraries, test approach, naming and file conventions, banned practices>.
+- Work through the phases below **in order**, using the repo skill each phase names.
 - Copy the house style of each folder. Read the existing neighbours before you write anything new.
 ```
 
@@ -77,53 +79,34 @@ prompt directs the work. Do not design or implement the solution here.
 
 ## Goal
 
-<What the user sees and can do, who can do it, where it appears today (real files), and what stays
-unchanged.>
+<What the user sees and can do, who can do it, where it appears today (real files), and what stays unchanged.>
 
 <Shared sections>
 
-## Phase 1: Mocks (`writing-html-mocks`)
-- Update or add mocks in `docs/mocks/` for every state, light and dark, at phone, tablet and desktop widths:
-  <the screens and states: default, empty, busy, success, invalid, failed...>.
-- Update the mock manifest, gallery and coverage matrix.
+## Phase N: <artifact the repo requires before code, e.g. mocks / requirements / design / ADR> (`<repo skill>`)
+- <What to add or update, with real paths. Cover the states, behaviours, validation, and security and privacy
+  concerns. Cross-reference existing requirements instead of copying them.>
+(Repeat for each phase the repo's rules require, in the required order.)
 
-## Phase 2: Design system (`extracting-design-systems`)
-- Update `docs/design-system/` for <the components that change or are new>. Change tokens only if this needs
-  new values.
-- Update `docs/screen-composition.md` (`writing-screen-composition`) for every screen that changed.
-
-## Phase 3: Requirements (`writing-requirements`)
-- Add L1 entries if needed, and new L2 requirements (next free number after <L2-nnn>) with Given/When/Then
-  acceptance criteria covering: <the behaviours, the validation, and the security and privacy concerns>.
-- Cross-reference the requirements that already exist (<list>) instead of copying them.
-
-## Phase 4: Detailed design (`writing-design-documents`)
-- Add `docs/detailed-designs/<subsystem>/<feature>/` in the house style. Cover <the backend, data, frontend
-  and key decisions>. Record real decisions in an architecture decision record.
-- Update the existing designs this touches (<list>) only where needed.
-
-## Phase 5: Estimate update (`estimating-designs`)
-- Add the design to `docs/estimates/` at 0%, and update it again when the work is done.
-
-## Phase 6: Incremental implementation (ATDD)
+## Phase N: Incremental implementation (`<repo skill, if any>`, test-first)
 - Plan thin vertical slices, for example:
   1. <slice>
   2. <slice>
 - For each slice:
   - Write the Given-When-Then criteria.
-  - Write the acceptance test, traced to its requirement.
+  - Write the acceptance test, following the repo's test approach and locations.
   - Run it and show that it fails for the expected reason.
   - Implement the minimum that makes it pass, and refactor while the tests are green.
   - Run the regression checks, then commit.
-- When all slices are green, update the estimate to its true percent complete and keep the mocks, design
-  system, screen composition and designs aligned with what was built.
+- When all slices are green, bring any progress tracking (estimates, changelog, docs) to its true state and
+  keep the design artifacts aligned with what was built.
 
 ## Done means
 - <The behaviour, stated end to end.>
-- All the new and existing tests pass.
-- The documentation agrees with the code.
-- The work is on a branch with a pull request to the default branch, and its checks are green. Fetch and
-  rebase first.
+- All the new and existing tests pass, using the repo's test commands.
+- Docs and design artifacts agree with the code.
+- The work is on a branch with a PR to the repo's default branch, following its conventions. Fetch and rebase
+  onto the default branch first, because another session may have pushed to it.
 - Only then end the run, with a short summary of what was built, the decisions made along the way, and
   anything deferred.
 ```
@@ -136,13 +119,13 @@ unchanged.>
 ## Bug
 
 <What happens, what should happen, how to reproduce it, and where it lives (real files). The requirement it
-breaks, if any: <L2-nnn>.>
+breaks, if the repo tracks them.>
 
 <Shared sections>
 
 ## Phase 1: Reproduce
-- Write a failing test that shows the bug, at the level where it is visible (acceptance, API or unit), traced
-  to its requirement. Run it and show that it fails for the bug's reason.
+- Write a failing test that shows the bug, at the level the repo's test approach calls for. Run it and show
+  that it fails for the bug's reason.
 
 ## Phase 2: Root cause
 - Find and state the cause, not the symptom. Check for the same cause elsewhere.
@@ -152,13 +135,11 @@ breaks, if any: <L2-nnn>.>
   then commit.
 
 ## Phase 4: Align the docs (only if the behaviour or the spec was wrong or silent)
-- Update the requirements, the detailed design, the mocks or the screen composition to match.
-- Update the estimates only if a design's percent complete changes.
+- Update the requirements, designs or other docs the repo keeps so they match.
 
 ## Done means
 - The bug is gone, and the new test proves it.
-- All the existing tests pass.
-- The work is on a branch with a pull request to the default branch, and its checks are green. Fetch and
-  rebase first.
+- All the existing tests pass, using the repo's test commands.
+- The work is on a branch with a PR to the repo's default branch. Fetch and rebase onto it first.
 - Only then end the run, with a short summary of the cause, the fix and anything deferred.
 ```

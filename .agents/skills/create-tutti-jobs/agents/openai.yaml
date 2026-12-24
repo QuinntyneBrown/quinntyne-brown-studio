@@ -1,0 +1,3 @@
+interface:
+  display_name: "Create Tutti Jobs"
+  short_description: "Create a single Tutti job or coordinate a workflow"
