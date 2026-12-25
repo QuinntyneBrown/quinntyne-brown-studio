@@ -1,0 +1,52 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "invite",
+      "target": {
+        "x": 28.7,
+        "y": 77.21
+      },
+      "shot": "01-invite.png",
+      "next": "01-invite-after.png",
+      "lens": {
+        "x": 26.9,
+        "y": 49.77
+      }
+    },
+    {
+      "id": "assign",
+      "target": {
+        "x": 29.48,
+        "y": 50.07
+      },
+      "shot": "02-assign.png",
+      "next": "02-assign-after.png",
+      "lens": {
+        "x": 31.6,
+        "y": 74.45
+      }
+    },
+    {
+      "id": "revoke",
+      "target": {
+        "x": 29.48,
+        "y": 50.03
+      },
+      "shot": "03-revoke.png",
+      "next": "03-revoke-after.png",
+      "lens": {
+        "x": 31.6,
+        "y": 74.45
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Clients/ClientWorkflows.cs",
+    "startLine": 102,
+    "endLine": 114
+  }
+}

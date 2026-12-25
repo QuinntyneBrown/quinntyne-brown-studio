@@ -1,0 +1,43 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "ask",
+      "target": {
+        "x": 89.03,
+        "y": 50.03
+      },
+      "shot": "01-ask.png",
+      "next": "01-ask-after.png"
+    },
+    {
+      "id": "findings",
+      "shot": "02-findings.png",
+      "lens": {
+        "x": 35.36,
+        "y": 49.88
+      }
+    },
+    {
+      "id": "retry",
+      "target": {
+        "x": 29.51,
+        "y": 50.05
+      },
+      "shot": "03-retry.png",
+      "next": "03-retry-after.png",
+      "lens": {
+        "x": 27.13,
+        "y": 49.92
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Photos/AnalysisWorkflows.cs",
+    "startLine": 12,
+    "endLine": 32
+  }
+}
