@@ -1,0 +1,53 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "create",
+      "target": {
+        "x": 91.64,
+        "y": 41.06
+      },
+      "shot": "01-create.png",
+      "next": "01-create-after.png",
+      "lens": {
+        "x": 28.36,
+        "y": 49.93
+      }
+    },
+    {
+      "id": "select",
+      "target": {
+        "x": 49.75,
+        "y": 49.92
+      },
+      "shot": "02-select.png",
+      "next": "02-select-after.png"
+    },
+    {
+      "id": "arrange",
+      "target": {
+        "x": 77.99,
+        "y": 55.26
+      },
+      "shot": "03-arrange.png",
+      "next": "03-arrange-after.png"
+    },
+    {
+      "id": "save",
+      "target": {
+        "x": 27.79,
+        "y": 77.88
+      },
+      "shot": "04-save.png",
+      "next": "04-save-after.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Clients/ClientWorkflows.cs",
+    "startLine": 168,
+    "endLine": 195
+  }
+}

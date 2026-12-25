@@ -1,0 +1,51 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "select",
+      "target": {
+        "x": 58.75,
+        "y": 50
+      },
+      "shot": "01-select.png",
+      "next": "01-select-after.png",
+      "lens": {
+        "x": 87.53,
+        "y": 30.78
+      }
+    },
+    {
+      "id": "rejected",
+      "shot": "02-rejected.png",
+      "lens": {
+        "x": 33.16,
+        "y": 53.3
+      }
+    },
+    {
+      "id": "resume",
+      "target": {
+        "x": 58.75,
+        "y": 49.96
+      },
+      "shot": "03-resume.png",
+      "next": "03-resume-after.png",
+      "lens": {
+        "x": 87.53,
+        "y": 49.88
+      }
+    },
+    {
+      "id": "previews",
+      "shot": "04-previews.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Photos/PhotoWorkflows.cs",
+    "startLine": 47,
+    "endLine": 66
+  }
+}
