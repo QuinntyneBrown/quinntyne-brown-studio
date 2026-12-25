@@ -1,0 +1,47 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "details",
+      "shot": "01-details.png",
+      "lens": {
+        "x": 77.41,
+        "y": 76.6
+      }
+    },
+    {
+      "id": "mistake",
+      "target": {
+        "x": 12.79,
+        "y": 85.33
+      },
+      "shot": "02-mistake.png",
+      "next": "02-mistake-after.png",
+      "lens": {
+        "x": 38.52,
+        "y": 74.01
+      }
+    },
+    {
+      "id": "send",
+      "target": {
+        "x": 12.79,
+        "y": 53.77
+      },
+      "shot": "03-send.png",
+      "next": "03-send-after.png",
+      "lens": {
+        "x": 12.41,
+        "y": 48.13
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Inquiries/SubmitInquiryHandler.cs",
+    "startLine": 36,
+    "endLine": 58
+  }
+}

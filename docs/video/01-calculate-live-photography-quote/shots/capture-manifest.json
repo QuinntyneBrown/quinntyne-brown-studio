@@ -1,0 +1,51 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "occasion",
+      "shot": "01-occasion.png",
+      "lens": {
+        "x": 37.34,
+        "y": 31.07
+      }
+    },
+    {
+      "id": "places",
+      "target": {
+        "x": 31.56,
+        "y": 49.98
+      },
+      "shot": "02-places.png",
+      "next": "02-places-after.png"
+    },
+    {
+      "id": "details",
+      "shot": "03-details.png",
+      "lens": {
+        "x": 89.33,
+        "y": 13.48
+      }
+    },
+    {
+      "id": "discount",
+      "target": {
+        "x": 43.67,
+        "y": 58.77
+      },
+      "shot": "04-discount.png",
+      "next": "04-discount-after.png",
+      "lens": {
+        "x": 88.75,
+        "y": 49.78
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Domain/Policies/DiscountPolicy.cs",
+    "startLine": 34,
+    "endLine": 48
+  }
+}

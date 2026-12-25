@@ -1,0 +1,48 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "home",
+      "target": {
+        "x": 88.44,
+        "y": 50.09
+      },
+      "shot": "01-home.png",
+      "next": "01-home-after.png"
+    },
+    {
+      "id": "portfolio",
+      "target": {
+        "x": 20.04,
+        "y": 49.97
+      },
+      "shot": "02-portfolio.png",
+      "next": "02-portfolio-after.png"
+    },
+    {
+      "id": "photograph",
+      "target": {
+        "x": 20.15,
+        "y": 50.03
+      },
+      "shot": "03-photograph.png",
+      "next": "03-photograph-after.png"
+    },
+    {
+      "id": "services",
+      "shot": "04-services.png",
+      "lens": {
+        "x": 14,
+        "y": 49.82
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Presentation/Presentation.cs",
+    "startLine": 75,
+    "endLine": 85
+  }
+}
