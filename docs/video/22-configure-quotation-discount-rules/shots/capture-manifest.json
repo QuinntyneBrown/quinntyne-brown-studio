@@ -1,0 +1,57 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "advance",
+      "target": {
+        "x": 73.16,
+        "y": 49.93
+      },
+      "shot": "01-advance.png",
+      "next": "01-advance-after.png",
+      "lens": {
+        "x": 62.19,
+        "y": 49.93
+      }
+    },
+    {
+      "id": "weekday",
+      "target": {
+        "x": 45.04,
+        "y": 49.92
+      },
+      "shot": "02-weekday.png",
+      "next": "02-weekday-after.png"
+    },
+    {
+      "id": "code",
+      "target": {
+        "x": 27.61,
+        "y": 51.77
+      },
+      "shot": "03-code.png",
+      "next": "03-code-after.png",
+      "lens": {
+        "x": 28.67,
+        "y": 50.04
+      }
+    },
+    {
+      "id": "save",
+      "target": {
+        "x": 26.69,
+        "y": 77.29
+      },
+      "shot": "04-save.png",
+      "next": "04-save-after.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Catalog/AdminCatalog.cs",
+    "startLine": 178,
+    "endLine": 197
+  }
+}
