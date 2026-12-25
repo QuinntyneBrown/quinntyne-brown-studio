@@ -1,0 +1,44 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "invitation",
+      "target": {
+        "x": 58.75,
+        "y": 55.4
+      },
+      "shot": "01-invitation.png",
+      "next": "01-invitation-after.png"
+    },
+    {
+      "id": "sign-in",
+      "target": {
+        "x": 58.75,
+        "y": 55.45
+      },
+      "shot": "02-sign-in.png",
+      "next": "02-sign-in-after.png"
+    },
+    {
+      "id": "recovery",
+      "target": {
+        "x": 58.75,
+        "y": 55.35
+      },
+      "shot": "03-recovery.png",
+      "next": "03-recovery-after.png",
+      "lens": {
+        "x": 56.22,
+        "y": 36.84
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Infrastructure/Identity/IdentityAccounts.cs",
+    "startLine": 120,
+    "endLine": 134
+  }
+}

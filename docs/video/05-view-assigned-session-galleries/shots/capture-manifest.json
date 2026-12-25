@@ -1,0 +1,39 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "sessions",
+      "target": {
+        "x": 33.13,
+        "y": 56.18
+      },
+      "shot": "01-sessions.png",
+      "next": "01-sessions-after.png"
+    },
+    {
+      "id": "photograph",
+      "target": {
+        "x": 84.27,
+        "y": 49.97
+      },
+      "shot": "02-photograph.png",
+      "next": "02-photograph-after.png"
+    },
+    {
+      "id": "private",
+      "shot": "03-private.png",
+      "lens": {
+        "x": 26.9,
+        "y": 56.23
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Clients/PhotoAccess.cs",
+    "startLine": 10,
+    "endLine": 31
+  }
+}
