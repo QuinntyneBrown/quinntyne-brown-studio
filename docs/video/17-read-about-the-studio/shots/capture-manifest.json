@@ -1,0 +1,37 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "welcome",
+      "shot": "01-welcome.png",
+      "lens": {
+        "x": 8.56,
+        "y": 128.26
+      }
+    },
+    {
+      "id": "story",
+      "shot": "02-story.png"
+    },
+    {
+      "id": "people",
+      "shot": "03-people.png",
+      "lens": {
+        "x": 22.92,
+        "y": 48.46
+      }
+    },
+    {
+      "id": "steps",
+      "shot": "04-steps.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Presentation/GetAboutPageHandler.cs",
+    "startLine": 10,
+    "endLine": 22
+  }
+}

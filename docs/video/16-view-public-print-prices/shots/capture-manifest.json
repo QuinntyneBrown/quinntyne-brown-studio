@@ -1,0 +1,39 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "find",
+      "target": {
+        "x": 63.93,
+        "y": 9.43
+      },
+      "shot": "01-find.png",
+      "next": "01-find-after.png"
+    },
+    {
+      "id": "compare",
+      "shot": "02-compare.png",
+      "lens": {
+        "x": 14,
+        "y": 81.19
+      }
+    },
+    {
+      "id": "recover",
+      "target": {
+        "x": 10.56,
+        "y": 58.19
+      },
+      "shot": "03-recover.png",
+      "next": "03-recover-after.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Presentation/Presentation.cs",
+    "startLine": 63,
+    "endLine": 74
+  }
+}
