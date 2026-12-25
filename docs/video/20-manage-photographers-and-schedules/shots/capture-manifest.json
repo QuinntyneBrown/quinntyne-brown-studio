@@ -1,0 +1,57 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "team",
+      "target": {
+        "x": 87.08,
+        "y": 77.33
+      },
+      "shot": "01-team.png",
+      "next": "01-team-after.png"
+    },
+    {
+      "id": "working",
+      "target": {
+        "x": 29.85,
+        "y": 49.93
+      },
+      "shot": "02-working.png",
+      "next": "02-working-after.png",
+      "lens": {
+        "x": 28.67,
+        "y": 50
+      }
+    },
+    {
+      "id": "buffers",
+      "target": {
+        "x": 30.6,
+        "y": 50.03
+      },
+      "shot": "03-buffers.png",
+      "next": "03-buffers-after.png",
+      "lens": {
+        "x": 28.67,
+        "y": 59
+      }
+    },
+    {
+      "id": "save",
+      "target": {
+        "x": 26.69,
+        "y": 77.17
+      },
+      "shot": "04-save.png",
+      "next": "04-save-after.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Scheduling/Scheduling.cs",
+    "startLine": 94,
+    "endLine": 113
+  }
+}
