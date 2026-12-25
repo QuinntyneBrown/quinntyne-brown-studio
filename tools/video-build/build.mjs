@@ -150,9 +150,12 @@ async function openStageDriver(stageUrl) {
     if (fs.existsSync(c)) {
       const req = createRequire(import.meta.url);
       const pw = req(c);
+      // CHROME_PATH, or system Chrome when this Playwright's own Chromium is not downloaded.
+      const system = process.env.CHROME_PATH || !fs.existsSync(pw.chromium.executablePath());
       const browser = await pw.chromium.launch({
         headless: true,
         args: CHROMIUM_ARGS,
+        ...(system ? { executablePath: findSystemChromium() ?? undefined } : {}),
       });
       const context = await browser.newContext({
         viewport: { width: WIDTH, height: HEIGHT },
