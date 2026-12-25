@@ -1,0 +1,38 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "find",
+      "target": {
+        "x": 68.75,
+        "y": 9.43
+      },
+      "shot": "01-find.png",
+      "next": "01-find-after.png"
+    },
+    {
+      "id": "price",
+      "shot": "02-price.png",
+      "lens": {
+        "x": 14.66,
+        "y": 85.21
+      }
+    },
+    {
+      "id": "notice",
+      "shot": "03-notice.png",
+      "lens": {
+        "x": 16.99,
+        "y": 49.96
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Presentation/Presentation.cs",
+    "startLine": 36,
+    "endLine": 52
+  }
+}

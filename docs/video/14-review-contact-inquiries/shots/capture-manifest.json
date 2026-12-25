@@ -1,0 +1,47 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "inbox",
+      "shot": "01-inbox.png",
+      "lens": {
+        "x": 31.3,
+        "y": 52.58
+      }
+    },
+    {
+      "id": "read",
+      "target": {
+        "x": 91.8,
+        "y": 50
+      },
+      "shot": "02-read.png",
+      "next": "02-read-after.png",
+      "lens": {
+        "x": 46.41,
+        "y": 75.79
+      }
+    },
+    {
+      "id": "review",
+      "target": {
+        "x": 74.41,
+        "y": 56.91
+      },
+      "shot": "03-review.png",
+      "next": "03-review-after.png",
+      "lens": {
+        "x": 79.81,
+        "y": 49.94
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Inquiries/ReviewInquiryHandler.cs",
+    "startLine": 11,
+    "endLine": 25
+  }
+}

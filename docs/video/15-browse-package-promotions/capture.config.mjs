@@ -1,0 +1,75 @@
+import { captureJourney, css, text } from '../../../tools/video-record/journey.mjs';
+
+const film = {
+  n: 15,
+  slug: '15-browse-package-promotions',
+  title: 'Browse package promotions',
+  app: 'marketing',
+  headline: 'A good offer, *plainly put.*',
+  lead: 'Published packages with a starting price, and a clear note about what a consultation may change.',
+  pills: ['Published offers', 'Indicative CAD prices', 'Notice always shown'],
+  say: 'A special offer should be easy to understand. These are.',
+  seed: (fx) => {
+    fx.records.promotions.push({
+      id: 'promotion-2',
+      version: 1,
+      title: 'Studio headshot mornings',
+      description: 'Four people, one relaxed morning at the Junction studio, and two retouched portraits each.',
+      indicativePrice: '620.00',
+      published: true,
+    });
+  },
+  steps: [
+    {
+      id: 'find',
+      chapter: 'Find',
+      open: '/',
+      click: css('#public-navigation a:has-text("Packages")'),
+      after: (p) => text('Autumn family sessions')(p).waitFor(),
+      title: 'Find *the packages*',
+      sub: 'One link in the main navigation.',
+      kpi: ['Menu', 'Packages'],
+      card: ['Easy to find', 'Straight from the main menu.'],
+      say: 'Choose packages from the menu, and every current offer is on one page.',
+    },
+    {
+      id: 'price',
+      chapter: 'Price',
+      url: '/promotions',
+      lens: css('article >> nth=0 >> .price__total'),
+      tag: 'Starting price',
+      title: 'See *where it starts*',
+      sub: 'What is included, and an indicative price in Canadian dollars.',
+      kpi: ['Currency', 'CAD'],
+      card: ['A clear start', 'What is included, and what it costs.'],
+      say: 'Each one says what is included, and where the price begins, in Canadian dollars.',
+    },
+    {
+      id: 'notice',
+      chapter: 'Notice',
+      url: '/promotions',
+      show: css('article >> nth=0 >> .text--muted'),
+      lens: css('article >> nth=0 >> .text--muted'),
+      tag: 'Always here',
+      title: 'Know *what may change*',
+      sub: 'Every offer carries the same consultation notice.',
+      kpi: ['Hidden terms', 'None'],
+      card: ['Honest small print', 'Same notice, on every offer.'],
+      say: 'And every offer carries the same honest note: details may change after a proper conversation.',
+    },
+  ],
+  code: {
+    file: 'backend/src/QuinntyneBrownStudio.Application/Presentation/Presentation.cs',
+    lines: [36, 52],
+    spotlight: '50',
+    beside: 'notice',
+    title: 'The notice *is not optional*',
+    flow: [['Angular', 'PublicPage'], ['API', 'Presentation'], ['Store', 'Promotion']],
+    note: 'The server attaches it, so no editor can leave it out.',
+    say: 'That notice is attached by the server, to every offer. Nobody can forget it, or edit it out.',
+  },
+  outro: { title: 'Offers, *without surprises.*', say: 'Simple packages, and honest small print.' },
+  next: '16 · Print prices',
+};
+
+export const runCapture = (h) => captureJourney(h, film);
