@@ -1,0 +1,48 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "write",
+      "target": {
+        "x": 46.88,
+        "y": 59.85
+      },
+      "shot": "01-write.png",
+      "next": "01-write-after.png"
+    },
+    {
+      "id": "cover",
+      "target": {
+        "x": 87.54,
+        "y": 40.93
+      },
+      "shot": "02-cover.png",
+      "next": "02-cover-after.png"
+    },
+    {
+      "id": "publish",
+      "target": {
+        "x": 93.13,
+        "y": 5.66
+      },
+      "shot": "03-publish.png",
+      "next": "03-publish-after.png",
+      "lens": {
+        "x": 35.92,
+        "y": 5.66
+      }
+    },
+    {
+      "id": "read",
+      "shot": "04-read.png"
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Blog/Articles/Commands/PublishArticleCommandHandler.cs",
+    "startLine": 14,
+    "endLine": 29
+  }
+}

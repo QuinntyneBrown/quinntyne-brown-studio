@@ -1,0 +1,60 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 557
+  },
+  "steps": [
+    {
+      "id": "extend",
+      "target": {
+        "x": 74.9,
+        "y": 49.99
+      },
+      "shot": "01-extend.png",
+      "next": "01-extend-after.png",
+      "lens": {
+        "x": 78.58,
+        "y": 49.96
+      }
+    },
+    {
+      "id": "blocked",
+      "shot": "02-blocked.png",
+      "lens": {
+        "x": 80.31,
+        "y": 67.76
+      }
+    },
+    {
+      "id": "confirm",
+      "target": {
+        "x": 76.05,
+        "y": 77.95
+      },
+      "shot": "03-confirm.png",
+      "next": "03-confirm-after.png",
+      "lens": {
+        "x": 50,
+        "y": 48.53
+      }
+    },
+    {
+      "id": "queued",
+      "target": {
+        "x": 28.22,
+        "y": 64.76
+      },
+      "shot": "04-queued.png",
+      "next": "04-queued-after.png",
+      "lens": {
+        "x": 28.11,
+        "y": 49.77
+      }
+    }
+  ],
+  "code": {
+    "file": "backend/src/QuinntyneBrownStudio.Application/Photos/RetentionWorkflows.cs",
+    "startLine": 61,
+    "endLine": 78
+  }
+}

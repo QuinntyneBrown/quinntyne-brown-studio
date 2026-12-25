@@ -1,0 +1,75 @@
+import { button, captureJourney, css, field, fill, text } from '../../../tools/video-record/journey.mjs';
+
+const film = {
+  n: 30,
+  slug: '30-manage-preferred-vendors',
+  title: 'Manage preferred vendors',
+  app: 'admin',
+  headline: 'The people *you call first.*',
+  lead: 'Makeup artists, second shooters and assistants, with contact details that are always there when you need them.',
+  pills: ['Three roles', 'Email or phone', 'Checked on save'],
+  say: 'It is Friday evening, and you need a makeup artist for tomorrow. Who do you call?',
+  seed: (fx) => {
+    fx.records.vendors = [
+      { id: 'vendor-1', version: 1, name: 'Theo Marsh', email: 'theo.marsh@example.com', phone: '416 555 0119', roles: ['SecondShooter'] },
+    ];
+  },
+  steps: [
+    {
+      id: 'add',
+      chapter: 'Add',
+      open: '/vendors',
+      click: button('Add vendor'),
+      after: (p) => fill(p, { Name: 'Lina Moreau', Email: 'lina@example.com', Phone: '416 555 0134' }),
+      show: field('Email'),
+      lens: field('Email'),
+      tag: 'Contact',
+      title: 'Add *someone you trust*',
+      sub: 'A name, and at least one way to reach them.',
+      kpi: ['Needs', 'Email or phone'],
+      card: ['Someone you trust', 'A name, and a way to reach them.'],
+      say: 'Add the people you trust: a name, and at least one way to reach them.',
+    },
+    {
+      id: 'roles',
+      chapter: 'Roles',
+      url: '/vendors',
+      before: (p) => field('MakeupArtist')(p).check(),
+      click: field('Assistant'),
+      lens: css('label:has-text("Assistant")'),
+      tag: 'Roles',
+      title: 'Say *what they do*',
+      sub: 'Makeup artist, second shooter, assistant, or several at once.',
+      kpi: ['Roles', 'One or more'],
+      card: ['Many talents', 'One person can hold several roles.'],
+      say: 'Mark what they do. Lina does makeup, and assists on busy days too.',
+    },
+    {
+      id: 'save',
+      chapter: 'Save',
+      url: '/vendors',
+      click: button('Save'),
+      after: (p) => text('Lina Moreau')(p).waitFor(),
+      show: css('.records__row:has-text("Lina Moreau")'),
+      title: 'Ready *when you need them*',
+      sub: 'Everyone in one list, one click from an update.',
+      kpi: ['On the list', 'Two people'],
+      card: ['One short list', 'There on a Friday evening.'],
+      say: 'Save, and Lina is on the list. Next Friday evening, you will know who to call.',
+    },
+  ],
+  code: {
+    file: 'backend/src/QuinntyneBrownStudio.Application/Catalog/AdminCatalog.cs',
+    lines: [88, 113],
+    spotlight: '95-99',
+    beside: 'add',
+    title: 'Always *reachable*',
+    flow: [['Angular', 'CatalogPage'], ['API', 'Vendor'], ['Catalog', 'Validate']],
+    note: 'A vendor with no contact method cannot be saved.',
+    say: 'The rule is simple. If there is no email and no phone, there is no point in saving.',
+  },
+  outro: { title: 'A good team, *on hand.*', say: 'The right person, one call away.' },
+  next: '31 · Equipment',
+};
+
+export const runCapture = (h) => captureJourney(h, film);
